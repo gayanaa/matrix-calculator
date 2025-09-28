@@ -92,36 +92,7 @@ Matrix matrix_from_array(double* data, int rows, int cols) {
     }
     return result;
 }
-//Индивидуальное задание №1 - вычисление суммы всех элементов матрицы
-double matrix_sum(Matrix m) {
-    // Проверка на nullptr
-    if (m.data == nullptr) {
-        throw std::invalid_argument("Matrix data is nullptr");
-    }
-    
-    // Проверка корректности размеров
-    if (m.rows <= 0 || m.cols <= 0) {
-        throw std::invalid_argument("Matrix dimensions must be positive");
-    }
-    
-    // Проверка, что все строки не являются nullptr
-    for (int i = 0; i < m.rows; ++i) {
-        if (m.data[i] == nullptr) {
-            throw std::invalid_argument("Matrix row is nullptr");
-        }
-    }
-    
-    double sum = 0.0;
-    
-    // Вычисление суммы всех элементов
-    for (int i = 0; i < m.rows; ++i) {
-        for (int j = 0; j < m.cols; ++j) {
-            sum += m.data[i][j];
-        }
-    }
-    
-    return sum;
-}
+
 //Транспонирование
 Matrix matrix_transpose(Matrix m) {
     // Проверка на нулевой указатель данных матрицы
@@ -184,4 +155,22 @@ Matrix matrix_transpose(Matrix m) {
     }
     
     return result;
+}
+//Индивидуальное задание №1 - вычисление суммы всех элементов матрицы
+double matrix_sum(Matrix m) {
+    // Проверка на пустую матрицу
+    if (m.data == nullptr || m.rows <= 0 || m.cols <= 0) {
+        return 0.0;
+    }
+
+    double sum = 0.0;
+
+    // Суммируем все элементы матрицы
+    for (int i = 0; i < m.rows; i++) {
+        for (int j = 0; j < m.cols; j++) {
+            sum += m.data[i][j];
+        }
+    }
+
+    return sum;
 }
